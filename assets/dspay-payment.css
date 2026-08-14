@@ -1,0 +1,215 @@
+/**
+ * DSPay payment waiting page styles.
+ */
+
+/* --- Page wrapper --- */
+.dspay-payment-wrapper {
+    max-width: 640px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* --- Card --- */
+.dspay-payment-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.dspay-payment-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 24px 0;
+    color: #1a202c;
+}
+
+/* --- Info table --- */
+.dspay-payment-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+}
+
+.dspay-payment-info th,
+.dspay-payment-info td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf2f7;
+    text-align: left;
+}
+
+.dspay-payment-info th {
+    color: #718096;
+    font-weight: 500;
+    width: 140px;
+    white-space: nowrap;
+}
+
+.dspay-payment-info td {
+    color: #2d3748;
+}
+
+/* Token amount highlighted */
+.dspay-payment-token-row th,
+.dspay-payment-token-row td {
+    border-bottom: none;
+}
+
+.dspay-token-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2b6cb0;
+}
+
+/* --- Status --- */
+.dspay-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: #4a5568;
+}
+
+.dspay-status-ok {
+    color: #38a169;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.dspay-status-err {
+    color: #e53e3e;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* --- Spinner --- */
+.dspay-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e2e8f0;
+    border-top-color: #3182ce;
+    border-radius: 50%;
+    animation: dspay-spin 0.7s linear infinite;
+}
+
+@keyframes dspay-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Actions --- */
+.dspay-payment-actions {
+    margin-top: 8px;
+}
+
+.dspay-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.dspay-btn-cancel {
+    background: #fc8181;
+    color: #fff;
+}
+
+.dspay-btn-cancel:hover {
+    background: #f56565;
+}
+
+.dspay-btn-cancel:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+}
+
+/* --- Overlay / modal --- */
+.dspay-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+}
+
+.dspay-overlay--open {
+    display: flex;
+}
+
+.dspay-overlay-inner {
+    position: relative;
+    width: 95vw;
+    max-width: 750px;
+    height: 90vh;
+    max-height: 900px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Overlay header */
+.dspay-overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.dspay-overlay-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #a0aec0;
+    padding: 0 4px;
+}
+
+.dspay-overlay-close:hover {
+    color: #4a5568;
+}
+
+/* Overlay iframe */
+.dspay-overlay-inner iframe {
+    flex: 1;
+    width: 100%;
+    border: none;
+}
+
+/* --- Cancelled card --- */
+.dspay-payment-card--cancelled {
+    text-align: center;
+}
+
+/* --- Responsive --- */
+@media (max-width: 520px) {
+    .dspay-payment-card {
+        padding: 20px;
+    }
+
+    .dspay-payment-info th {
+        width: 100px;
+    }
+
+    .dspay-overlay-inner {
+        width: 98vw;
+        height: 95vh;
+        max-height: none;
+    }
+}

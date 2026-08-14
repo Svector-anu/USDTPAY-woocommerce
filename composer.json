@@ -1,0 +1,19 @@
+{
+    "name": "dspay/dspay-woocommerce",
+    "description": "DSPay payment gateway for WooCommerce (cashier redirect).",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "dspay/api-php-sdk": "1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DSPay\\Woocommerce\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

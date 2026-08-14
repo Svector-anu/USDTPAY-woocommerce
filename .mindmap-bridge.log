@@ -1,0 +1,4 @@
+1786688871411 | bridge_initialized
+1786688871918 | command=debugProbe raw=debugProbe message=shim_ready
+1786688871919 | command=loaded raw=loaded
+1786688872007 | command=loaded raw=loaded
