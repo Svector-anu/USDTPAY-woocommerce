@@ -241,9 +241,35 @@ function dspay_handle_webhook(\WP_REST_Request $request)
     switch ($mapped) {
         case 'paid':
             if (!$order->is_paid()) {
-                $order->payment_complete();
-                if (PaymentStatus::all_items_downloadable_and_virtual($order)) {
-                    $order->update_status('completed');
+                // Reconcile against the amount recorded at order creation
+                // (Gateway::process_payment) before trusting a signed "paid"
+                // status — a validly-signed callback alone doesn't guarantee
+                // the full amount was received.
+                $expectedAmount = $order->get_meta('_dspay_token_amount');
+                $reportedAmount = $data['actualReceivedAmount'] ?? $data['payAmount'] ?? null;
+                $shortfall = ($expectedAmount !== '' && $reportedAmount !== null)
+                    ? (float) $expectedAmount - (float) $reportedAmount
+                    : 0;
+
+                if ($shortfall > 0.01) {
+                    $order->add_order_note(sprintf(
+                        __('DSPay callback reported paid, but received amount (%s) is short of the expected %s. Held for manual review, not auto-completed.', 'dspay-woocommerce'),
+                        $reportedAmount,
+                        $expectedAmount
+                    ));
+                    if (!$order->has_status('on-hold')) {
+                        $order->update_status('on-hold');
+                    }
+                    $logger->warning(sprintf(
+                        'Webhook: underpayment detected, expected=%s received=%s, order held for review',
+                        $expectedAmount,
+                        $reportedAmount
+                    ), $log_context);
+                } else {
+                    $order->payment_complete();
+                    if (PaymentStatus::all_items_downloadable_and_virtual($order)) {
+                        $order->update_status('completed');
+                    }
                 }
             }
             break;
